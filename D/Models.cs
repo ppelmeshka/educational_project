@@ -1,0 +1,209 @@
+﻿namespace HelloWorld;
+
+public class Enemy
+{
+    public string Name { get; set; }
+    public int Health { get; set; }
+    public int MaxHealth { get; set; }
+    public int Attack { get; set; }
+    public int Defense { get; set; }
+    public int ExperienceReward { get; set; }
+    public int GoldReward { get; set; }
+    public int PoisonTurns { get; set; }
+    public int PoisonDamage { get; set; }
+
+
+    public bool IsAlive => Health > 0;
+
+    public int TakeDamage(int damage)
+    {
+        Health -= damage;
+        if (Health <= 0)
+        {
+            return 0;
+        }
+        else
+        {
+            return Health;
+        }
+    }
+
+    public int TakeHit(int attackPower)
+    {
+        attackPower -= Defense;
+        if (attackPower < 1)
+        {
+            return TakeDamage(1);
+        }
+        else
+        {
+            return TakeDamage(attackPower);
+
+        }
+    }
+
+    public void ApplyDifficulty(double multiplier)
+    {
+        MaxHealth = (int)(MaxHealth * multiplier);
+        Health = MaxHealth;
+        Attack = (int)(Attack * multiplier);
+    }
+
+    public void ApplyPoison(int damagePerTurn, int turns)
+    {
+        PoisonDamage = damagePerTurn;
+        PoisonTurns = turns;
+    }
+
+    public int ProcessPoison()
+    {
+        if (PoisonTurns > 0)
+        {
+            PoisonTurns -= 1;
+            TakeDamage(PoisonDamage);
+            return PoisonDamage;
+        }
+        else
+        {
+            return 0;
+        }
+    }
+    
+    
+}
+
+public class Player
+{
+    public string Name { get; set; }
+    public string Class { get; set; }
+    public int Health { get; set; }
+    public int MaxHealth { get; set; }
+    public int Attack { get; set; }
+    public int Defense { get; set; }
+    public int Mana { get; set; }
+    public int MaxMana { get; set; }
+    public int Potions { get; set; }
+    public int Gold { get; set; }
+    public int Level { get; set; }
+    public int Experience { get; set; }
+    public bool  IsDefending { get; set; }
+    public int AbilityCooldown { get; set; }
+    public int RageTurns { get; set; }
+    
+    //основа, так сказать база
+    
+    public bool IsAlive => Health > 0;
+    
+    public int TakeDamage(int damage)
+    {
+        Health -= damage;
+        if (Health < 0)
+        {
+            return 0;
+        }
+        else{ return Health; }
+    }
+
+    public int TakeHit(int attackPower)
+    {
+        attackPower -= Defense;
+        if (IsDefending)
+        {
+            attackPower /= 2;
+            IsDefending  = false;
+        }
+        if (attackPower < 1)
+        {
+            return TakeDamage(1);
+        }
+        else
+        {
+            return TakeDamage(attackPower);
+        }
+    }
+
+    public int Heal(int amountHeal)
+    { 
+// H дельта выхода из макс хп
+        int H = MaxHealth - amountHeal - Health;
+        if (H < 0) { amountHeal -= H; }
+        Health += amountHeal;
+        return amountHeal;
+    }
+
+    public bool UsePotion()
+    {
+        if (Potions > 0 && Health > 0)
+        {
+            Potions -= 1;
+            Heal(30);
+            return true;
+        }
+        else{return false;}
+    }
+
+    public void AddGold(int amountGold)
+    {
+        Gold += amountGold;
+    }
+
+    public bool TrySpendGold(int price)
+    {
+        if (Gold >= price)
+        {
+            Gold -= price;
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+    
+    
+    
+    //фишечки
+    public int GetCurrentAttack()
+    {
+        if (RageTurns > 0)
+        {
+            return RageTurns * 3 /2;
+        }
+        else
+        {
+            return RageTurns;
+        }
+    }
+
+    public bool CanUseAbility()
+    {
+        if (AbilityCooldown > 0 || (Class == "Mage" && Mana < 20))
+        {
+            return false;
+        }
+        else
+        {
+            return  true;
+        }
+    }
+    
+    
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

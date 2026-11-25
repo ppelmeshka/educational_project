@@ -1,0 +1,14 @@
+F:\ProjectRider\DangenGame\D\bin\Debug\net10.0\D.exe
+F:\ProjectRider\DangenGame\D\bin\Debug\net10.0\D.deps.json
+F:\ProjectRider\DangenGame\D\bin\Debug\net10.0\D.runtimeconfig.json
+F:\ProjectRider\DangenGame\D\bin\Debug\net10.0\D.dll
+F:\ProjectRider\DangenGame\D\bin\Debug\net10.0\D.pdb
+F:\ProjectRider\DangenGame\D\obj\Debug\net10.0\D.GeneratedMSBuildEditorConfig.editorconfig
+F:\ProjectRider\DangenGame\D\obj\Debug\net10.0\D.AssemblyInfoInputs.cache
+F:\ProjectRider\DangenGame\D\obj\Debug\net10.0\D.AssemblyInfo.cs
+F:\ProjectRider\DangenGame\D\obj\Debug\net10.0\D.csproj.CoreCompileInputs.cache
+F:\ProjectRider\DangenGame\D\obj\Debug\net10.0\D.dll
+F:\ProjectRider\DangenGame\D\obj\Debug\net10.0\refint\D.dll
+F:\ProjectRider\DangenGame\D\obj\Debug\net10.0\D.pdb
+F:\ProjectRider\DangenGame\D\obj\Debug\net10.0\D.genruntimeconfig.cache
+F:\ProjectRider\DangenGame\D\obj\Debug\net10.0\ref\D.dll
