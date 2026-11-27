@@ -1,4 +1,4 @@
-﻿namespace HelloWorld;
+﻿namespace Model;
 
 public class Enemy
 {
@@ -85,7 +85,7 @@ public class Player
     public int Potions { get; set; }
     public int Gold { get; set; }
     public int Level { get; set; }
-    public int Experience { get; set; }
+    public int Ex { get; set; }
     public bool  IsDefending { get; set; }
     public int AbilityCooldown { get; set; }
     public int RageTurns { get; set; }
@@ -186,8 +186,75 @@ public class Player
             return  true;
         }
     }
-    
-    
+
+    public void UseAbility(Enemy enemy)
+    {
+        switch(Class) 
+        {
+            case "Warrior":
+                RageTurns = 3;
+                AbilityCooldown = 5;
+                enemy.TakeHit(GetCurrentAttack());
+                break;
+            case "Mage":
+                Mana -= 20;
+                AbilityCooldown = 3;
+                enemy.TakeDamage(Attack * 2);
+                break;
+            case "bandit":
+                AbilityCooldown = 4;
+                enemy.TakeHit(Attack);
+                enemy.ApplyPoison(6, 3);
+                break;
+        }
+    }
+
+    public void EndTurn()
+    {
+        AbilityCooldown--;
+        RageTurns--;
+        Mana += 5;
+        Mana = Math.Min(Mana, MaxMana);
+    }
+
+    public void ResetBattleState()
+    {
+        (AbilityCooldown, RageTurns, IsDefending) = (0, 0, false);
+    }
+
+    public void AddExperience(int amount)
+    {
+        if (Ex >= Level * 100)
+        {
+            LevelUp();
+        }
+    }
+
+    public void LevelUp()
+    {
+        Level++;
+        switch (Class)
+        {
+            case "Warrior":
+                MaxHealth += 20;
+                Attack += 2;
+                Defense += 1;
+                break;
+            case "Mage":
+                MaxHealth += 10;
+                Attack += 3;
+                MaxMana += 15;
+                break;
+            case "bandit":
+                MaxHealth += 15;
+                Attack += 3;
+                break;
+        }
+        Health = MaxHealth;
+        Mana =  MaxMana;
+                
+        
+    }
 }
 
 
