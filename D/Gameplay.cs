@@ -2,8 +2,7 @@
 public static class EnemyGenerator(Random random,double difficulty)
 {
     Enemy enemy;
-    private int ran = random.Next(1, 4);
-    enemy.ApplyDifficulty = difficulty (enemy.ApplyDifficulty(difficulty);)
+    private int ran = random.Next(1, 4)
 }
 
 
@@ -24,9 +23,3 @@ public static class EnemyGenerator(Random random,double difficulty)
 
 
 
-
-
-public static class En12emyGenerator
-{
-    
-}
