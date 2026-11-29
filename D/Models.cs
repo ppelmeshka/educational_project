@@ -12,6 +12,17 @@ public class Enemy
     public int PoisonTurns { get; set; }
     public int PoisonDamage { get; set; }
 
+    public Enemy(string name, int health, int attack, int defense, int experienceReward, int goldReward)
+    {
+        Name = name;
+        MaxHealth = health;
+        Attack = attack;
+        Defense = defense;
+        ExperienceReward = experienceReward;
+        GoldReward = goldReward;
+
+    }
+    
 
     public bool IsAlive => Health > 0;
 
@@ -89,7 +100,20 @@ public class Player
     public bool  IsDefending { get; set; }
     public int AbilityCooldown { get; set; }
     public int RageTurns { get; set; }
-    
+
+    public Player(string name, string heroClass, int health, int attack, int defense, int mana, int potions)
+    {
+        Name = name;
+        Class = heroClass;
+        Attack = attack;
+        Defense = defense;
+        MaxHealth = health;
+        MaxMana = mana;
+        Potions = potions;
+        Gold = 0;
+        Level = 1;
+        Ex = 0;
+    }
     //основа, так сказать база
     
     public bool IsAlive => Health > 0;
