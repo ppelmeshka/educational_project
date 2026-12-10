@@ -16,6 +16,7 @@ public class Enemy
     {
         Name = name;
         MaxHealth = health;
+        Health = health;
         Attack = attack;
         Defense = defense;
         ExperienceReward = experienceReward;
@@ -100,6 +101,7 @@ public class Player
     public bool  IsDefending { get; set; }
     public int AbilityCooldown { get; set; }
     public int RageTurns { get; set; }
+    public string Ability { get; set; }
 
     public Player(string name, string heroClass, int health, int attack, int defense, int mana, int potions)
     {
@@ -113,6 +115,18 @@ public class Player
         Gold = 0;
         Level = 1;
         Ex = 0;
+        switch (Class)
+        {
+            case "Warrior":
+                Ability = "Rage";
+                break;
+            case "Mage":
+                Ability = "MagekAttak";
+                break;
+            case "Bandit":
+                Ability = "PotionsAttak";
+                break;
+        }
     }
     //основа, так сказать база
     
@@ -225,7 +239,7 @@ public class Player
                 AbilityCooldown = 3;
                 enemy.TakeDamage(Attack * 2);
                 break;
-            case "bandit":
+            case "Bandit":
                 AbilityCooldown = 4;
                 enemy.TakeHit(Attack);
                 enemy.ApplyPoison(6, 3);

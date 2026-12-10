@@ -8,26 +8,23 @@
     "net10.0": []
   },
   "packageFolders": {
-    "C:\\Users\\Sofia\\.nuget\\packages\\": {}
+    "C:\\Users\\пельмень\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Sofia\\RiderProjects\\educational_project\\D\\D.csproj",
+      "projectUniqueName": "F:\\ProjectRider\\DangenGame\\D\\D.csproj",
       "projectName": "D",
-      "projectPath": "C:\\Users\\Sofia\\RiderProjects\\educational_project\\D\\D.csproj",
-      "packagesPath": "C:\\Users\\Sofia\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Sofia\\RiderProjects\\educational_project\\D\\obj\\",
+      "projectPath": "F:\\ProjectRider\\DangenGame\\D\\D.csproj",
+      "packagesPath": "C:\\Users\\пельмень\\.nuget\\packages\\",
+      "outputPath": "F:\\ProjectRider\\DangenGame\\D\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Sofia\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\пельмень\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
       ],
-      "sources": {
-        "https://api.nuget.org/v3/index.json": {}
-      },
       "frameworks": {
         "net10.0": {
           "framework": "net10.0",
@@ -67,7 +64,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Users\\Sofia\\.dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

@@ -12,3 +12,4 @@ F:\ProjectRider\DangenGame\D\obj\Debug\net10.0\refint\D.dll
 F:\ProjectRider\DangenGame\D\obj\Debug\net10.0\D.pdb
 F:\ProjectRider\DangenGame\D\obj\Debug\net10.0\D.genruntimeconfig.cache
 F:\ProjectRider\DangenGame\D\obj\Debug\net10.0\ref\D.dll
+F:\ProjectRider\DangenGame\D\obj\Debug\net10.0\D.sourcelink.json

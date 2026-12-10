@@ -1,45 +1,49 @@
 ﻿namespace Gameplay;
 using Model;
 
-public static Enemy CreateRandom(Random random, double difficulty)
+public static class EnemyFactory
 {
-    int tip = random.Next(3);
-    Enemy enemy;
-    switch (tip)
+
+    public static Enemy CreateRandom(Random random, double difficulty)
     {
-        case 0:
-            enemy = new Enemy(
-                name:"Гоблин",
-                health: 50,
-                attack: 8,
-                experienceReward: 10,
-                goldReward: 15
-            );
-            break;
-        case 1:
-            enemy = new Enemy(
-                name: "Скелет",
-                health: 75,
-                attack: 12,
-                experienceReward: 18,
-                goldReward: 25
-            );
-            break;
+        int tip = random.Next(3);
+        Enemy enemy;
+        switch (tip)
+        {
+            case 0:
+                enemy = new Enemy("Гоблин",50,8,2,10,15);
+                break;
+            case 1:
+                enemy = new Enemy("Скелет",75,12,1,18,25);
+                break;
 
-        default:
-            enemy = new Enemy(
-                name: "Орк",
-                health: 120,
-                attack: 18,
-                experienceReward: 30,
-                goldReward: 40
-            );
-            break;
-    }
-    enemy.ApplyDifficulty(difficulty);
-    return enemy;
+            default:
+                enemy = new Enemy("Орк",90,16,5,30,40);
+                break;
+        }
+
+        enemy.ApplyDifficulty(difficulty);
+        return enemy;
+    } 
+    
+    public static Enemy CreateStrong(Random random, double difficulty)
+        {
+            Enemy enemy;
+            enemy = CreateRandom(random, difficulty * 1.5);
+            enemy.Name = $"Сильный {enemy.Name}";
+            enemy.ExperienceReward = (int)(enemy.ExperienceReward * 1.5);
+            enemy.GoldReward = (int)(enemy.GoldReward * 1.5);
+            return enemy;
+        }
+
+    public static Enemy CreateBoss(double difficulty)
+    {
+        Enemy enemy = new Enemy("Хранитель подземелья",150,20,8,50,100);
+        enemy.ApplyDifficulty(difficulty);
+        return enemy;
+    } 
+
 }
-
 
 
 
