@@ -1,6 +1,5 @@
 ﻿namespace UI;
 using Model;
-using gameStatics;
 
 using static System.Console;
 
@@ -54,8 +53,9 @@ public static class ConsoleUI
         return choice;
     }
 
-    public static string ChooseHeroClass()
+    public static HeroClass ChooseHeroClass()
     {
+        Player player;
         WriteLine(@"Выбор класса:
 1. Воин
 2. Маг
@@ -64,17 +64,14 @@ public static class ConsoleUI
         switch (ReadChoices(1, 3))
         {
          case 1:
-             class_p = "Warrior";
-             break;
+             return HeroClass.Warrior;
          case 2:
-             class_p = "Mage";
-             break;
+             return HeroClass.Mage;
          case 3:
-             class_p = "Bandit";
-             break;
+             return HeroClass.Bandit;
          
         }
-        return class_p;
+        return HeroClass.Warrior;
     }
 
     public static void ShowPlayer(Player player)
@@ -89,7 +86,7 @@ public static class ConsoleUI
 Броня: {player.Defense}, 
 Количество зелий: {player.Potions}, 
 Количество золата: {player.Gold}");
-        if (player.Class == "Mage")
+        if (player.Class == HeroClass.Mage)
         {
             WriteLine($"Текущая мана{player.Mana}");
         }
@@ -108,7 +105,7 @@ Aтака: {enemy.Attack},
     public static void ShowBattleStatus(Player player, Enemy enemy)
     {
         WriteLine($"{player.Name}:{player.Health}/{player.MaxHealth},{player.Attack},{player.Defense}");
-        if (player.Class == "Mage")
+        if (player.Class == HeroClass.Mage)
         {
             WriteLine($"{player.Mana}/{player.MaxMana}");
         }
@@ -140,7 +137,7 @@ Aтака: {enemy.Attack},
         WriteLine($"Получено{enemy.GoldReward},{enemy.ExperienceReward}");
     }
 
-    public static void ShowStatistics(gameStatistics stats)
+    public static void ShowStatistics(GameStatistics stats)
     {
         Console.WriteLine("\n========================================");
         Console.WriteLine("         СТАТИСТИКА ПРИКЛЮЧЕНИЯ         ");

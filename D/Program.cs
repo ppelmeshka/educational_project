@@ -1,7 +1,7 @@
 ﻿using Model;
 using Gameplay;
 using UI;
-using GameStatistics;
+using static System.Console;
 namespace DungeonGame;
 
 public class Program
@@ -9,7 +9,7 @@ public class Program
     public static void Main()
     {
         Random random = new Random();
-
+    
         ConsoleUI.ShowTitle();
         Player player = CreateCharacter();
         double difficulty = ChooseDifficulty();
@@ -24,30 +24,31 @@ public class Program
 
     static Player CreateCharacter()
     {
-        Console.Write("Введите имя: ");
-        string name = Console.ReadLine();
+        Write("Введите имя: ");
+        string name = ReadLine();
 
         HeroClass heroClass = ConsoleUI.ChooseHeroClass();
 
         switch (heroClass)
         {
             case HeroClass.Warrior:
-                return new Player(name, heroClass, 120, 18, 10, 0, 3);
+                return new Player(name, 120, heroClass, 18, 10, 0, 3);
             case HeroClass.Mage:
-                return new Player(name, heroClass, 80, 25, 4, 60, 5);
-            default:
-                return new Player(name, heroClass, 100, 21, 6, 0, 3);
+                return new Player(name, 80, heroClass, 25, 4, 60, 5);
+            case HeroClass.Bandit:
+                return new Player(name, 100, heroClass, 21, 6, 0, 3);
         }
+        return new Player(name, 0, heroClass, 0, 0, 0, 0);
     }
 
     static double ChooseDifficulty()
     {
-        Console.WriteLine("\nВыберите сложность:");
-        Console.WriteLine("1 — Лёгкая");
-        Console.WriteLine("2 — Обычная");
-        Console.WriteLine("3 — Сложная");
+        WriteLine("\nВыберите сложность:");
+        WriteLine("1 — Лёгкая");
+        WriteLine("2 — Обычная");
+        WriteLine("3 — Сложная");
 
-        int choice = ConsoleUI.ReadChoice(1, 3);
+        int choice = ConsoleUI.ReadChoices(1, 3);
         if (choice == 1)
         {
             return 0.8;
@@ -65,68 +66,68 @@ public class Program
 
         for (int i = 1; i <= totalRooms; i++)
         {
-            if (!player.IsAlive())
+            if (!player.IsAlive)
             {
                 break;
             }
 
             Console.WriteLine($"\n================ КОМНАТА {i} ИЗ {totalRooms} ================");
-            RoomType room = GenerateRoom(random);
+            Player.RoomType room = GenerateRoom(random);
             ProcessRoom(room, player, stats, difficulty, random);
             stats.RegisterRoom();
         }
 
-        if (player.IsAlive())
+        if (player.IsAlive)
         {
-            Console.WriteLine("\n================ ФИНАЛЬНЫЙ БОСС ================");
-            Enemy boss = EnemyGenerator.CreateBoss(difficulty);
+            WriteLine("\n================ ФИНАЛЬНЫЙ БОСС ================");
+            Enemy boss = EnemyFactory.CreateBoss(difficulty);
             StartBattle(player, boss, stats, random);
         }
     }
 
-    static RoomType GenerateRoom(Random random)
+    static Player.RoomType GenerateRoom(Random random)
     {
-        RoomType[] rooms = Enum.GetValues<RoomType>();
+        Player.RoomType[] rooms = Enum.GetValues<Player.RoomType>();
         return rooms[random.Next(rooms.Length)];
     }
 
-    static void ProcessRoom(RoomType room, Player player, GameStatistics stats, double difficulty, Random random)
+    static void ProcessRoom(Player.RoomType room, Player player, GameStatistics stats, double difficulty, Random random)
     {
         switch (room)
         {
-            case RoomType.Empty:
-                Console.WriteLine("Комната пуста. Здесь ничего нет.");
+            case Player.RoomType.Empty:
+                WriteLine("Комната пуста. Здесь ничего нет.");
                 break;
 
-            case RoomType.Enemy:
-                Console.WriteLine("В комнате находится противник!");
-                Enemy enemy = EnemyGenerator.CreateRandom(random, difficulty);
+            case Player.RoomType.Enemy:
+                WriteLine("В комнате находится противник!");
+                Enemy enemy = EnemyFactory.CreateRandom(random, difficulty);
                 StartBattle(player, enemy, stats, random);
                 break;
 
-            case RoomType.StrongEnemy:
-                Console.WriteLine("В комнате находится сильный противник!");
-                Enemy strongEnemy = EnemyGenerator.CreateStrong(random, difficulty);
+            case Player.RoomType.StrongEnemy:
+                WriteLine("В комнате находится сильный противник!");
+                Enemy strongEnemy = EnemyFactory.CreateStrong(random, difficulty);
                 StartBattle(player, strongEnemy, stats, random);
                 break;
 
-            case RoomType.Trap:
+            case Player.RoomType.Trap:
                 int trapDamage = 15;
                 player.TakeDamage(trapDamage);
                 stats.RegisterDamageTaken(trapDamage);
-                Console.WriteLine($"Вы наступили на ловушку! Получено {trapDamage} урона. HP: {player.Health}/{player.MaxHealth}");
+                WriteLine($"Вы наступили на ловушку! Получено {trapDamage} урона. HP: {player.Health}/{player.MaxHealth}");
                 break;
 
-            case RoomType.Treasure:
+            case Player.RoomType.Treasure:
                 ProcessTreasure(player, random);
                 break;
 
-            case RoomType.Rest:
+            case Player.RoomType.Rest:
                 int healed = player.Heal(20);
-                Console.WriteLine($"Вы нашли безопасное место для отдыха. Восстановлено {healed} HP. HP: {player.Health}/{player.MaxHealth}");
+                WriteLine($"Вы нашли безопасное место для отдыха. Восстановлено {healed} HP. HP: {player.Health}/{player.MaxHealth}");
                 break;
 
-            case RoomType.Merchant:
+            case Player.RoomType.Merchant:
                 ProcessMerchant(player);
                 break;
         }
@@ -134,45 +135,45 @@ public class Program
 
     static void ProcessTreasure(Player player, Random random)
     {
-        Console.WriteLine("Вы нашли сундук!");
+        WriteLine("Вы нашли сундук!");
         int reward = random.Next(1, 4);
 
         if (reward == 1)
         {
             player.Potions++;
-            Console.WriteLine("Внутри оказалось зелье!");
+            WriteLine("Внутри оказалось зелье!");
         }
         else if (reward == 2)
         {
             player.AddGold(25);
-            Console.WriteLine("Внутри оказалось 25 золота!");
+            WriteLine("Внутри оказалось 25 золота!");
         }
         else
         {
             player.Attack += 2;
-            Console.WriteLine("Вы нашли усиление оружия! Атака +2.");
+            WriteLine("Вы нашли усиление оружия! Атака +2.");
         }
     }
 
     static void ProcessMerchant(Player player)
     {
-        Console.WriteLine($"Вы встретили торговца. Ваше золото: {player.Gold}");
-        Console.WriteLine("1 — Купить зелье (15 золота)");
-        Console.WriteLine("2 — Купить увеличение атаки +3 (30 золота)");
-        Console.WriteLine("3 — Уйти");
+        WriteLine($"Вы встретили торговца. Ваше золото: {player.Gold}");
+        WriteLine("1 — Купить зелье (15 золота)");
+        WriteLine("2 — Купить увеличение атаки +3 (30 золота)");
+        WriteLine("3 — Уйти");
 
-        int choice = ConsoleUI.ReadChoice(1, 3);
+        int choice = ConsoleUI.ReadChoices(1, 3);
 
         if (choice == 1)
         {
             if (player.TrySpendGold(15))
             {
                 player.Potions++;
-                Console.WriteLine("Вы купили зелье!");
+                WriteLine("Вы купили зелье!");
             }
             else
             {
-                Console.WriteLine("Недостаточно золота.");
+                WriteLine("Недостаточно золота.");
             }
         }
         else if (choice == 2)
@@ -180,11 +181,11 @@ public class Program
             if (player.TrySpendGold(30))
             {
                 player.Attack += 3;
-                Console.WriteLine("Атака увеличена на +3!");
+                WriteLine("Атака увеличена на +3!");
             }
             else
             {
-                Console.WriteLine("Недостаточно золота.");
+                WriteLine("Недостаточно золота.");
             }
         }
     }
@@ -195,11 +196,11 @@ public class Program
         ConsoleUI.ShowEnemy(enemy);
         bool fled = false;
 
-        while (player.IsAlive() && enemy.IsAlive() && !fled)
+        while (player.IsAlive && enemy.IsAlive && !fled)
         {
             fled = PlayerTurn(player, enemy, stats, random);
 
-            if (enemy.IsAlive() && !fled)
+            if (enemy.IsAlive && !fled)
             {
                 EnemyTurn(player, enemy, stats);
             }
@@ -207,15 +208,10 @@ public class Program
             player.EndTurn();
         }
 
-        if (enemy.IsAlive())
+        if (enemy.IsAlive)
         {
             return false;
         }
-
-        stats.RegisterKill();
-        player.AddGold(enemy.GoldReward);
-        bool levelUp = player.AddExperience(enemy.ExperienceReward);
-        ConsoleUI.ShowReward(player, enemy, levelUp);
         return true;
     }
 
@@ -223,7 +219,7 @@ public class Program
     {
         ConsoleUI.ShowBattleStatus(player, enemy);
         ConsoleUI.ShowBattleMenu(player);
-        int choice = ConsoleUI.ReadChoice(1, 5);
+        int choice = ConsoleUI.ReadChoices(1, 5);
 
         if (choice == 1)
         {
@@ -231,32 +227,32 @@ public class Program
             if (random.Next(100) < 20)
             {
                 power *= 2;
-                Console.WriteLine("КРИТИЧЕСКИЙ УДАР!");
+                WriteLine("КРИТИЧЕСКИЙ УДАР!");
             }
             int damage = enemy.TakeHit(power);
             stats.RegisterDamageDealt(damage);
-            Console.WriteLine($"Вы наносите {damage} урона.");
+            WriteLine($"Вы наносите {damage} урона.");
         }
         else if (choice == 2)
         {
             if (player.UsePotion())
             {
                 stats.RegisterPotion();
-                Console.WriteLine($"Вы использовали зелье. HP: {player.Health}/{player.MaxHealth}");
+                WriteLine($"Вы использовали зелье. HP: {player.Health}/{player.MaxHealth}");
             }
             else
             {
-                Console.WriteLine("Невозможно использовать зелье.");
+                WriteLine("Невозможно использовать зелье.");
             }
         }
         else if (choice == 3)
         {
             player.IsDefending = true;
-            Console.WriteLine("Вы заняли защитную позицию.");
+            WriteLine("Вы заняли защитную позицию.");
         }
         else if (choice == 4)
         {
-            Console.WriteLine("Вы сбежали из боя.");
+            WriteLine("Вы сбежали из боя.");
             return true;
         }
         else if (choice == 5)
@@ -269,7 +265,7 @@ public class Program
             }
             else
             {
-                Console.WriteLine("Способность пока недоступна.");
+                WriteLine("Способность пока недоступна.");
             }
         }
 
@@ -282,8 +278,8 @@ public class Program
         if (poison > 0)
         {
             stats.RegisterDamageDealt(poison);
-            Console.WriteLine($"Яд: {enemy.Name} теряет {poison} HP.");
-            if (!enemy.IsAlive())
+            WriteLine($"Яд: {enemy.Name} теряет {poison} HP.");
+            if (!enemy.IsAlive)
             {
                 return;
             }
@@ -291,18 +287,18 @@ public class Program
 
         int damage = player.TakeHit(enemy.Attack);
         stats.RegisterDamageTaken(damage);
-        Console.WriteLine($"{enemy.Name} атакует: {damage} урона.");
+        WriteLine($"{enemy.Name} атакует: {damage} урона.");
     }
 
     static void FinishGame(Player player)
     {
-        if (player.IsAlive())
+        if (player.IsAlive)
         {
-            Console.WriteLine($"\nПОБЕДА! {player.Name} победил Хранителя Тьмы и выбрался из подземелья!");
+            WriteLine($"\nПОБЕДА! {player.Name} победил Хранителя Тьмы и выбрался из подземелья!");
         }
         else
         {
-            Console.WriteLine($"\nПОРАЖЕНИЕ. {player.Name} погиб в подземелье.");
+            WriteLine($"\nПОРАЖЕНИЕ. {player.Name} погиб в подземелье.");
         }
     }
 }

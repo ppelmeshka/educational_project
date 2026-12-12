@@ -87,7 +87,7 @@ public class Enemy
 public class Player
 {
     public string Name { get; set; }
-    public string Class { get; set; }
+    public HeroClass Class { get; set; }
     public int Health { get; set; }
     public int MaxHealth { get; set; }
     public int Attack { get; set; }
@@ -103,7 +103,7 @@ public class Player
     public int RageTurns { get; set; }
     public string Ability { get; set; }
 
-    public Player(string name, string heroClass, int health, int attack, int defense, int mana, int potions)
+    public Player(string name, int health, HeroClass heroClass, int attack, int defense, int mana, int potions)
     {
         Name = name;
         Class = heroClass;
@@ -115,15 +115,16 @@ public class Player
         Gold = 0;
         Level = 1;
         Ex = 0;
+        Class = heroClass;
         switch (Class)
-        {
-            case "Warrior":
+        { 
+            case HeroClass.Warrior:
                 Ability = "Rage";
                 break;
-            case "Mage":
+            case HeroClass.Mage:
                 Ability = "MagekAttak";
                 break;
-            case "Bandit":
+            case HeroClass.Bandit:
                 Ability = "PotionsAttak";
                 break;
         }
@@ -215,7 +216,7 @@ public class Player
 
     public bool CanUseAbility()
     {
-        if (AbilityCooldown > 0 || (Class == "Mage" && Mana < 20))
+        if (AbilityCooldown > 0 || (Class == HeroClass.Mage && Mana < 20))
         {
             return false;
         }
@@ -225,26 +226,29 @@ public class Player
         }
     }
 
-    public void UseAbility(Enemy enemy)
+    public int UseAbility(Enemy enemy)
     {
+        int dmg = 0;
         switch(Class) 
         {
-            case "Warrior":
+            case HeroClass.Warrior:
                 RageTurns = 3;
                 AbilityCooldown = 5;
-                enemy.TakeHit(GetCurrentAttack());
+                dmg = enemy.TakeHit(GetCurrentAttack());
                 break;
-            case "Mage":
+            case HeroClass.Mage:
                 Mana -= 20;
                 AbilityCooldown = 3;
-                enemy.TakeDamage(Attack * 2);
+                dmg = enemy.TakeDamage(Attack * 2);
                 break;
-            case "Bandit":
+            case HeroClass.Bandit:
                 AbilityCooldown = 4;
-                enemy.TakeHit(Attack);
+                dmg = enemy.TakeHit(Attack);
                 enemy.ApplyPoison(6, 3);
                 break;
         }
+
+        return dmg;
     }
 
     public void EndTurn()
@@ -273,17 +277,17 @@ public class Player
         Level++;
         switch (Class)
         {
-            case "Warrior":
+            case HeroClass.Warrior:
                 MaxHealth += 20;
                 Attack += 2;
                 Defense += 1;
                 break;
-            case "Mage":
+            case HeroClass.Mage:
                 MaxHealth += 10;
                 Attack += 3;
                 MaxMana += 15;
                 break;
-            case "bandit":
+            case HeroClass.Bandit:
                 MaxHealth += 15;
                 Attack += 3;
                 break;
@@ -293,10 +297,12 @@ public class Player
                 
         
     }
+    
+    public enum RoomType { Empty, Enemy, StrongEnemy, Trap, Treasure, Rest, Merchant }
+    
 }
 
-
-
+public enum HeroClass {Warrior, Mage, Bandit}
 
 
 
